@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>My App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <!-- Makes the home-screen icon open full screen, without Safari's toolbar -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="My App">
+  <meta name="theme-color" content="#1f3a5f">
+
+  <!-- Home-screen icon and manifest (paths are relative so they work on GitHub Pages) -->
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    :root { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: inherit; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      background: #1f3a5f;
+      color: #fff;
+      font-family: -apple-system, system-ui, "Helvetica Neue", sans-serif;
+      /* keep content clear of the notch / status bar / home indicator */
+      padding: env(safe-area-inset-top) env(safe-area-inset-right)
+               env(safe-area-inset-bottom) env(safe-area-inset-left);
+      -webkit-user-select: none; user-select: none;
+      -webkit-touch-callout: none;
+    }
+    main {
+      height: 100%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 1rem; text-align: center; padding: 1.5rem;
+    }
+    h1 { margin: 0; font-size: 2rem; }
+    button {
+      font: inherit; font-weight: 600;
+      padding: .8rem 1.6rem; border: 0; border-radius: 12px;
+      background: #f2c94c; color: #1f3a5f;
+    }
+    #hint { opacity: .8; max-width: 22rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>My App</h1>
+    <p id="hint">Tap Share, then “Add to Home Screen” to install this app.</p>
+    <button id="btn">Tap me</button>
+    <p id="count">0 taps</p>
+  </main>
+
+  <script>
+    // Hide the install hint once running from the home screen
+    if (navigator.standalone || matchMedia("(display-mode: standalone)").matches) {
+      document.getElementById("hint").hidden = true;
+    }
+    // Replace this with your own app code
+    let n = 0;
+    document.getElementById("btn").addEventListener("click", () => {
+      document.getElementById("count").textContent = ++n + (n === 1 ? " tap" : " taps");
+    });
+  </script>
+</body>
+</html>
