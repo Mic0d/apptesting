@@ -2,7 +2,7 @@
   "id": "./BigJar.html",
   "name": "Big Jar",
   "short_name": "Big Jar",
-  "start_url": "./BigJar.html",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#111111",
