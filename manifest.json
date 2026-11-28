@@ -1,13 +1,22 @@
 {
-  "name": "My App",
-  "short_name": "My App",
-  "start_url": "./index.html",
+  "id": "./BigJar.html",
+  "name": "Big Jar",
+  "short_name": "Big Jar",
+  "start_url": "./BigJar.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#1f3a5f",
-  "theme_color": "#1f3a5f",
+  "background_color": "#111111",
+  "theme_color": "#111111",
   "icons": [
-    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+    {
+      "src": "files/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "files/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
   ]
 }
