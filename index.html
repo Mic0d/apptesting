@@ -507,7 +507,7 @@
 
   <!-- Settings Modal -->
   <div id="musicCrateModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 2500; align-items: center; justify-content: center; flex-direction: column;">
-    <div style="background: #1b1b1b; border: 2px solid #4fd1ff; border-radius: 14px; padding: 24px; max-width: 460px; box-shadow: 0 12px 40px rgba(0,0,0,0.8); text-align: center;">
+    <div style="background: #1b1b1b; border: 2px solid #4fd1ff; border-radius: 14px; padding: 24px; width: min(460px, calc(100vw - 32px)); max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow-y: auto; box-sizing: border-box; box-shadow: 0 12px 40px rgba(0,0,0,0.8); text-align: center;">
       <h2 style="margin-top: 0; color: #4fd1ff; font-size: 24px;">Settings</h2>
       <div id="musicCrateStatus" style="color: #fff; font-size: 18px; font-weight: 700; min-height: 50px; display: flex; align-items: center; justify-content: center; margin-bottom: 6px;">Choose a song.</div>
       <div id="musicCrateDisplay" style="font-size: 20px; font-weight: 800; color: #7ce0ff; min-height: 60px; display: flex; align-items: center; justify-content: center; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px;">Hava Nagila</div>
@@ -517,6 +517,12 @@
         <button id="equipMusicWell" class="menuBtn tertiary" style="width: 100%; background: #4a9eff; color: #fff;">Equip Well Well Well</button>
       </div>
       <div style="margin-bottom: 16px; text-align: left; background: rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 12px;">
+        <label for="pageZoomControl" style="display: flex; justify-content: space-between; gap: 12px; font-weight: 700; color: #fff;">
+          <span>Webpage zoom</span>
+          <output id="pageZoomValue" for="pageZoomControl">100%</output>
+        </label>
+        <input id="pageZoomControl" type="range" min="70" max="130" step="5" value="100" style="width: 100%; margin: 12px 0 4px;">
+        <div class="hint" style="margin: 0 0 12px;">Adjusts the game size on this device. Your choice is saved.</div>
         <label style="display: flex; align-items: center; justify-content: space-between; gap:12px; font-weight:700; color:#fff; margin-bottom: 12px;">
           <span>Low Data Mode</span>
           <input id="lowDataModeToggle" type="checkbox">
@@ -733,6 +739,8 @@
     const equipMusicWellBtn = document.getElementById("equipMusicWell");
     const lowDataModeToggle = document.getElementById("lowDataModeToggle");
     const includeMusicToggle = document.getElementById("includeMusicToggle");
+    const pageZoomControl = document.getElementById("pageZoomControl");
+    const pageZoomValue = document.getElementById("pageZoomValue");
     const luckButton = document.getElementById("luckButton");
     const luckModal = document.getElementById("luckModal");
     const luckCloseBtn = document.getElementById("luckCloseBtn");
@@ -1792,6 +1800,21 @@
         includeMusicToggle.disabled = !lowDataMode;
       }
     }
+
+    function updatePageZoom() {
+      const zoom = Number(pageZoomControl.value);
+      document.documentElement.style.zoom = `${zoom}%`;
+      pageZoomValue.value = `${zoom}%`;
+      pageZoomValue.textContent = `${zoom}%`;
+      localStorage.setItem('bigjarPageZoom', String(zoom));
+    }
+
+    const savedPageZoom = Number(localStorage.getItem('bigjarPageZoom'));
+    if (Number.isFinite(savedPageZoom) && savedPageZoom >= 70 && savedPageZoom <= 130) {
+      pageZoomControl.value = String(savedPageZoom);
+    }
+    updatePageZoom();
+    pageZoomControl.addEventListener('input', updatePageZoom);
 
     function updateCurrentMusicLabel() {
       const label = MUSIC_TRACK_LABELS[selectedMusicTrack] || 'Hava Nagila';
